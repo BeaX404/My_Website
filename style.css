@@ -1,6 +1,11 @@
 *, *::before, *::after {
   box-sizing: border-box;
 }
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
 #name {               
   font-family: 'Dancing Script', Arial, sans-serif;  
   font-size: 4rem; 
@@ -37,4 +42,22 @@ button {
 }
 #register-button{
   font-size: 1.5rem;
+}
+nav {
+  display:flex;
+  justify-content: center;
+}
+#hobbies{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 1rem 0 2rem;
+  padding: 0;
+}
+#hobbies li {
+  background: bisque;
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
 }
