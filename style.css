@@ -1,3 +1,6 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 #name {               
   font-family: 'Dancing Script', Arial, sans-serif;  
   font-size: 4rem; 
@@ -16,11 +19,22 @@ a, h2, h3, #name {
   background: bisque;
   padding: 5px 4px;
 }
-a:focus{
+a:hover {
   background: beige;
   color: black;
 }
 #profile-pic {
-  display: round;
-  box-align: center;
+  display: block;
+  margin: 0 auto;
+}
+nav {
+  text-align: center;
+  margin: 20px 0;
+}
+button {
+  font-size: 2.2rem;
+  margin: 25px;
+}
+#register-button{
+  font-size: 1.5rem;
 }
