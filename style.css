@@ -1,6 +1,21 @@
 *, *::before, *::after {
   box-sizing: border-box;
 }
+:root {
+  --page-bg: #fffaf3;
+  --text: #1a0f0a;
+  --accent: #a55f2a;
+  --soft: bisque;
+}
+:root[data-theme="dark"] {
+  --page-bg: #1c1410;
+  --text: #f5e6d6;
+  --accent: #e0a070;
+  --soft: #2e2018;
+}
+html {
+  scroll-behavior: smooth;
+}
 .container {
   max-width: 800px;
   margin: 0 auto;
@@ -13,40 +28,71 @@
   text-align: center;
 }
 body{
-  color:rgb(10, 0, 0);
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text);
     font-family: 'Montserrat', Arial, sans-serif;
     font-size: 1.2rem;
 }
 a, h2, h3, #name {
-  color: rgb(165, 95, 42);
+  color: var(--accent);
 }
 .highlight {
-  background: bisque;
+  background: var(--soft);
   padding: 5px 4px;
 }
 a:hover {
-  background: beige;
-  color: black;
+  background: var(--soft);
+  color: var(--text);
 }
 #profile-pic {
   display: block;
+  width: 220px;
+  aspect-ratio: 1;
+  object-fit: cover;
   margin: 0 auto;
+  max-width: 100%;
+  border-radius: 50%;
 }
 nav {
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 40px;
   margin: 20px 0;
 }
 button {
-  font-size: 2.2rem;
-  margin: 25px;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--page-bg);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 16px;
+}
+button.ghost {
+  background: transparent;
+  color: var(--accent);
 }
 #register-button{
   font-size: 1.5rem;
 }
-nav {
-  display:flex;
-  justify-content: center;
-  gap: 40px;
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 1;
+  padding: 8px;
+  background: var(--page-bg);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 #hobbies{
   display: grid;
@@ -58,7 +104,7 @@ nav {
   padding: 0;
 }
 #hobbies li {
-  background: bisque;
+  background: var(--soft);
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -67,9 +113,87 @@ nav {
   padding: 14px;
   text-align: center;
 }
+#skill-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 1rem 0 2rem;
+  padding: 0;
+}
+#skill-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--soft);
+  text-align: center;
+}
+#skill-list span:not(:last-child) {
+  font-size: .95rem;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+caption {
+  padding: 8px 0;
+  font-weight: 700;
+  text-align: left;
+}
+th, td {
+  border: 1px solid var(--accent);
+  padding: 8px 12px;
+  text-align: left;
+}
+th {
+  background: var(--soft);
+}
+form {
+  display: grid;
+  gap: 6px;
+  max-width: 34rem;
+}
+input[type="text"], input[type="email"], textarea {
+  font: inherit;
+  padding: 9px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--page-bg);
+  color: var(--text);
+}
+input.bad, textarea.bad {
+  border-color: #d33;
+}
+input.ok, textarea.ok {
+  border-color: #198754;
+}
+.err {
+  min-height: 1.4em;
+  color: #c62828;
+  font-size: .9rem;
+}
+:root[data-theme="dark"] .err {
+  color: #ff8a8a;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+footer {
+  padding: 1rem 0;
+  text-align: center;
+}
 @media screen and (max-width: 600px) {
-  #hobbies {
+  #hobbies, #skill-list {
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(6, minmax(60px, 1fr));
   }
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-key="bisque">
 <head>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,20 +11,24 @@
     <script src="script.js" defer></script>
 </head>
 <body>
+    <a class="skip" href="#main">Skip to content</a>
     <div class="container">
     <header>
     <h1 id="name">Juanita Brewoo</h1>
     <img id="profile-pic"
         src="images/me.jpg.jpe"
         alt="Just Me"
-        width="500">
-    <nav>
+        width="350">
+    <nav aria-label="Main">
         <a href="#about">About</a>
+        <a href="#skills">Skills</a>
         <a href="#goals">Goals</a>
+        <a href="#timetable">Timetable</a>
         <a href="#contact">Contact</a>
+        <button id="theme-toggle" class="ghost" type="button" aria-pressed="false">Dark mode</button>
     </nav>
     </header>
-    <main>
+    <main id="main">
         <section id="about">
             <h2>About Me</h2>
         <p class="intro">Hi, I'm Juanita, a level 100 student offering
@@ -32,7 +36,7 @@
         of Science and Technology.</p>
         
     
-    <h2>Hobbies</h2>
+    <h3>Hobbies</h3>
     <ul id="hobbies">
         <li>Drawing</li>
         <li>Watching anime</li>
@@ -51,6 +55,11 @@
         literally, but as in the art should 'flow'.
     </p>
     </section>
+    <section id="skills">
+        <h2>Skills</h2>
+        <p>Press the heart on a skill you like.</p>
+        <ul id="skill-list"></ul>
+    </section>
     <section id="goals">
     <h2>Goals</h2>
     <p>
@@ -61,21 +70,25 @@
         And I am also interested in drone technology inspired by <em>Dr. Robotnik from Sonic Hedgehog's</em> drone technology.
         I also aim to work in the world of embedded systems although not fully and partly in game development. But my all time inspiration has been giant robots called
         'Mechas' from movies like <em>Transformers, Gangnam, Godzilla</em> and others.
-        <p class="highlight"><i>In summary, I want to be involved in the development of technology and the creation of new technologies. I want to be a part of the technological revolution that will shape the future of our world.</i></p>
     </p>
+    <p class="highlight"><i>In summary, I want to be involved in the development of technology and the creation of new technologies. I want to be a part of the technological revolution that will shape the future of our world.</i></p>
     </section>
    
-    <h3>Links</h3>
-    <a href="https://github.com/BeaX404" target="_blank" rel="noopener">Check out my GitHub profile 😎</a>
+    <section id="links">
+        <h3>Links</h3>
+        <a href="https://github.com/BeaX404" target="_blank" rel="noopener">Check out my GitHub profile 😎</a>
+    </section>
 
 
-    <br><table border="1">
-    <caption>Weekly Timetable
+    <section id="timetable">
+    <div class="table-wrap">
+    <table>
+    <caption>Weekly Timetable</caption>
         <thead>
             <tr>
-                <th>Day</th>
-                <th>Course</th>
-                <th>Time</th>
+                <th scope="col">Day</th>
+                <th scope="col">Course</th>
+                <th scope="col">Time</th>
             </tr>
         </thead>
         <tbody>
@@ -95,28 +108,34 @@
                 <td>8:00am-5:00pm</td>
             </tr>
         </tbody>
-    </caption>
 </table>
+    </div>
+    </section>
 
 <section id="contact">
     <h2>Contact</h2>
-    <form>
-  <label for="name">Full name</label>
-  <input type="text" id="name" name="name" required>
+    <form id="contact-form" novalidate>
+  <label for="fullname">Full name</label>
+  <input type="text" id="fullname" name="fullname" required aria-describedby="fullname-err">
+  <span class="err" id="fullname-err"></span>
   <label for="email">Email</label>
-  <input type="email" id="email" name="email"
-         placeholder="you@st.knust.edu.gh" required>
+  <input type="email" id="email" name="email" placeholder="you@st.knust.edu.gh" required aria-describedby="email-err">
+  <span class="err" id="email-err"></span>
   <label for="msg">Message</label>
-  <textarea id="msg" name="msg" rows="3"></textarea>
+  <textarea id="msg" name="msg" rows="3" required aria-describedby="msg-err"></textarea>
+  <span class="err" id="msg-err"></span>
 
-  <label><input type="checkbox" name="updates"> Send me updates</label>
+  <label class="check"><input type="checkbox" name="updates"> Send me updates</label>
 
-  <button id="register-button" type="submit">Register</button>
+  <button id="register-button" type="submit">Send message</button>
+  <p id="form-status" role="status"></p>
 </form>
 </section>
 
+    </main>
 <footer>
   <p>&copy; 2026 Juanita Brewoo</p>
 </footer>
+    </div>
 </body>
 </html>
