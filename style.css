@@ -46,10 +46,12 @@ button {
 nav {
   display:flex;
   justify-content: center;
+  gap: 40px;
 }
 #hobbies{
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(60px, 1fr));
   gap: 12px;
   list-style: none;
   margin: 1rem 0 2rem;
@@ -58,6 +60,16 @@ nav {
 #hobbies li {
   background: bisque;
   border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
   padding: 14px;
   text-align: center;
+}
+@media screen and (max-width: 600px) {
+  #hobbies {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(6, minmax(60px, 1fr));
+  }
 }
